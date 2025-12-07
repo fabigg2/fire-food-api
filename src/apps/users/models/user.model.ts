@@ -13,6 +13,7 @@ type UserAttributes = {
     createdDate: Date;
     lastLogin: Date | null;
     isActive: boolean;
+    isVerified: boolean;
 }
 
 type UserCreationAttributes = Omit<UserAttributes, 'UserID' | 'createdDate' | 'lastLogin' | 'isActive'>;
@@ -27,6 +28,7 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
     public createdDate!: Date;
     public lastLogin!: Date | null;
     public isActive!: boolean;
+    public isVerified!: boolean;
 }
 
 
@@ -79,6 +81,12 @@ const UserModel = sequelize.define<User>('User', {
         allowNull: false,
         field: 'IsActive',
         defaultValue: true
+    },
+    isVerified: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+        field: 'IsVerified'
     }
 },
     {
