@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import userService from "../services/user.service";
+import { errorResponse, successfulResponse } from "../../../utils/server.reponse";
 
 class UserController {
 
@@ -7,9 +8,25 @@ class UserController {
     async getAllUsers(req: Request, res: Response) {
         try {
             const users = await userService.getAllUsers();  
-            res.status(200).json(users);
+            successfulResponse(res, users);
         } catch (error) {
-            res.status(500).json({ message: 'Error fetching users', error });
+            errorResponse(res);
+        }
+    }
+
+    // Create new user
+    async createUser(req: Request, res: Response) {
+        try {
+            const userData = req.body;
+            const newUser = await userService.createUser(userData);
+            // Remove password from response
+            newUser.password = '*******************';
+            successfulResponse(res, newUser, 201, 'User created successfully');
+            
+        } catch (error) {
+            errorResponse(res);
+            console.log(error);
+            
         }
     }
 }

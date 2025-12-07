@@ -1,18 +1,38 @@
-import { DataTypes } from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../../../config/db";
+import { hashPassword } from "../../../utils/password.hash";
 
 
-// [UserID]
-//       ,[Email]
-//       ,[PasswordHash]
-//       ,[FirstName]
-//       ,[LastName]
-//       ,[PhoneNumber]
-//       ,[CreatedDate]
-//       ,[LastLogin]
-//       ,[IsActive]
+type UserAttributes = {
+    UserID: number;
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    phoneNumber: string;
+    createdDate: Date;
+    lastLogin: Date | null;
+    isActive: boolean;
+}
 
-const UserModel = sequelize.define('User', {
+type UserCreationAttributes = Omit<UserAttributes, 'UserID' | 'createdDate' | 'lastLogin' | 'isActive'>;
+
+class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
+    public UserID!: number;
+    public email!: string;
+    public password!: string;
+    public firstName!: string;
+    public lastName!: string;
+    public phoneNumber!: string;
+    public createdDate!: Date;
+    public lastLogin!: Date | null;
+    public isActive!: boolean;
+}
+
+
+
+
+const UserModel = sequelize.define<User>('User', {
     UserID: {
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -47,8 +67,7 @@ const UserModel = sequelize.define('User', {
     },
     createdDate: {
         type: DataTypes.DATE,
-        allowNull: false,
-        field: 'CreatedDate'
+        field: 'CreatedDate',
     },
     lastLogin: {
         type: DataTypes.DATE,
@@ -58,13 +77,18 @@ const UserModel = sequelize.define('User', {
     isActive: {
         type: DataTypes.BOOLEAN,
         allowNull: false,
-        field: 'IsActive'
+        field: 'IsActive',
+        defaultValue: true
     }
 },
-{
-    tableName: 'Users',
-    schema: 'data',
-    timestamps: false
+    {
+        tableName: 'Users',
+        schema: 'data',
+        timestamps: false
+    });
+
+UserModel.beforeCreate(async (user: any) => {
+    user.password = await hashPassword(user.password);
 });
 
 

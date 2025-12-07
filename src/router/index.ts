@@ -1,9 +1,18 @@
-import express from 'express';
+
+import { Application } from 'express';
 import userRouter from '../apps/users/routes';
 
 
-const router = express();
-router.use('/users', userRouter);
 
-export default router;
+
+export default function router(app: Application) {
+    
+    app.get('/', (req, res) => {
+        res.send('Welcome to FireFood API');
+    });
+
+
+    app.use('/users', userRouter);
+    
+}
 

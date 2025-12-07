@@ -5,7 +5,9 @@ class UserService {
 
     // Fetch all users
     async getAllUsers() {
-        return await UserModel.findAll();
+        return await UserModel.findAll({
+            attributes: { exclude: ['password'] }
+        });
     }
 
     async getUserByEmail(email: string) {
