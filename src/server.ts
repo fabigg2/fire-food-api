@@ -1,5 +1,4 @@
 import express, { Application } from 'express';
-import sequelize from './config/db';
 
 class Server {
     private app: Application;
