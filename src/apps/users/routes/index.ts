@@ -24,32 +24,7 @@ const userRouter = Router();
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             required:
- *               - firstName
- *               - lastName
- *               - email
- *               - password
- *               - phoneNumber
- *             properties:
- *               firstName:
- *                 type: string
- *               lastName:
- *                 type: string
- *               email:
- *                 type: string
- *                 format: email
- *               password:
- *                 type: string
- *                 format: password
- *               phoneNumber:
- *                 type: string
- *             example:
- *               firstName: John
- *               lastName: Doe
- *               email: john.doe@example.com
- *               password: password123
- *               phoneNumber: "1234567890"
+ *             $ref: '#/components/schemas/UserCreateInput'
  *     responses:
  *       201:
  *         description: User created successfully
@@ -83,19 +58,7 @@ userRouter.post('/',[
  *             schema:
  *               type: array
  *               items:
- *                 type: object
- *                 properties:
- *                   id:
- *                     type: string
- *                   firstName:
- *                     type: string
- *                   lastName:
- *                     type: string
- *                   email:
- *                     type: string
- *                     format: email
- *                   phoneNumber:
- *                     type: string
+ *                 $ref: '#/components/schemas/UserResponse'
  *       500:
  *         description: Internal server error
  */
