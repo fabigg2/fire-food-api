@@ -12,12 +12,11 @@ class BasketService {
     }
 
     // midify item quantity
-    async updateItemQuantity(basketID: number, quantity: number): Promise<Basket[]> {
-        await Basket.update(
+    async updateItemQuantity(basketID: number, quantity: number): Promise<number[]> {
+        return await Basket.update(
             { quantity },
             { where: { basketID } }
-        );
-        return await this.getUserBasket(basketID);       
+        );       
     }
 }
 export default new BasketService();

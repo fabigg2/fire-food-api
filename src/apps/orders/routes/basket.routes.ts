@@ -1,5 +1,7 @@
 import { Router } from "express";
 import basketController from "../controllers/basket.controller";
+import { body, param } from "express-validator";
+import { checkExpressValidators } from "../../../global/meddlewares";
 
 const basketRouter = Router();
 
@@ -48,7 +50,12 @@ const basketRouter = Router();
  *       500:
  *         description: Internal server error
  */
-basketRouter.post("/", basketController.addItemToBasket);
+basketRouter.post("/", [
+    body('userID').isInt(),
+    body('productID').isInt(),
+    body('quantity').isInt({ gt: 0 }),
+    checkExpressValidators
+], basketController.addItemToBasket);
 
 /**
  * @swagger
@@ -136,6 +143,10 @@ basketRouter.get("/usr/:userID", basketController.getUserBasket);
  *       500:
  *         description: Internal server error
  */
-basketRouter.put("/:basketID", basketController.updateItemQuantity);
+basketRouter.put("/:basketID", [
+    body('quantity').isInt({ gt: 0 }),
+    param('basketID').isInt(),
+    checkExpressValidators,
+], basketController.updateItemQuantity);
 
 export default basketRouter;

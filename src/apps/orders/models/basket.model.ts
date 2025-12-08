@@ -1,4 +1,5 @@
 import { DataTypes, Model } from "sequelize";
+import UserModel from "../../users/models/user.model";
 import sequelize from "../../../config/db";
 
 type BasketAttributes = {
@@ -52,6 +53,8 @@ Basket.init({
     sequelize,
     timestamps: false
 });
+
+Basket.belongsTo(UserModel, { foreignKey: 'userID' });
 
 export default Basket;
 
