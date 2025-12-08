@@ -33,7 +33,7 @@ const swaggerOptions = {
             bearerAuth: [], 
         },
     ],
-    apis: ['./src/apps/**/routes/*.ts', './src/apps/**/models/*.ts'], // Path to the API docs
+    apis: ['./src/apps/**/routes/*.ts', './src/apps/**/models/*.ts', './src/auth/**/routes/*.ts'], // Path to the API docs
 };
 
 
