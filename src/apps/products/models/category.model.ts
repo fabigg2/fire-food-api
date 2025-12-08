@@ -5,18 +5,18 @@ type CategoryAttributes = {
     categoryID: number;
     categoryName: string;
     description: string;
-    createdAt: Date;
-    updatedAt: Date;
+    createdDate: Date;
+    lastUpdated: Date;
 }
 
-type CategoryCreationAttributes = Optional<CategoryAttributes, 'categoryID' | 'createdAt' | 'updatedAt'>;
+export type CategoryCreationAttributes = Optional<CategoryAttributes, 'categoryID' | 'createdDate' | 'lastUpdated'>;
 
 class Category extends Model<CategoryAttributes, CategoryCreationAttributes> implements CategoryAttributes {
     public categoryID!: number;
     public categoryName!: string;
     public description!: string;
-    public createdAt!: Date;
-    public updatedAt!: Date;
+    public createdDate!: Date;
+    public lastUpdated!: Date;
 }
 
 
@@ -37,15 +37,17 @@ const CategoryModel = sequelize.define<Category>('Category', {
         allowNull: false,
         field: 'Description'
     },
-    createdAt: {
+    createdDate: {
         type: DataTypes.DATE,
-        allowNull: false,
-        field: 'CreatedAt'
+        allowNull: true,
+        field: 'CreatedDate',
+        // defaultValue: DataTypes.NOW
     },
-    updatedAt: {
+    lastUpdated: {
         type: DataTypes.DATE,
-        allowNull: false,
-        field: 'UpdatedAt'
+        allowNull: true,
+        field: 'LastUpdated',
+        // defaultValue: DataTypes.NOW
     }
 },
     {
@@ -57,4 +59,67 @@ const CategoryModel = sequelize.define<Category>('Category', {
 export default CategoryModel;
 
 
-// Swagger documentation for Category model make base on the model definition and  make sure the indentation is correct
+// please check following code indentation is correct for swagger
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Category:
+ *       type: object
+ *       description: Product category model for FireFood API
+ *       required:
+ *         - CategoryID
+ *         - CategoryName
+ *         - Description
+ *       properties:
+ *         CategoryID:
+ *           type: integer
+ *           description: Unique category identifier (auto-increment primary key)
+ *           example: 1
+ *         CategoryName:
+ *           type: string
+ *           description: Name of the product category
+ *           example: Beverages
+ *         Description:
+ *           type: string
+ *           description: Description of the product category
+ *           example: A variety of refreshing beverages
+ *         CreatedDate:
+ *           type: string
+ *           format: date-time
+ *         LastUpdated:
+ *           type: string
+ *           format: date-time
+ *     CategoryResponse:
+ *       type: object
+ *       description: Category response object returned by APIs
+ *       properties:
+ *         CategoryID:
+ *           type: integer
+ *           example: 1
+ *         CategoryName:
+ *           type: string
+ *           example: Beverages
+ *         Description:
+ *           type: string
+ *           example: A variety of refreshing beverages
+ *         CreatedDate:
+ *           type: string
+ *           format: date-time
+ *         LastUpdated:
+ *           type: string
+ *           format: date-time
+ *     CategoryCreateInput:
+ *       type: object
+ *       description: Request body for creating a new category
+ *       required:
+ *         - categoryName
+ *       properties:
+ *         categoryName:
+ *           type: string
+ *           example: snacks
+ *         description:
+ *           type: string
+ *           example: Tasty snack items
+ */
